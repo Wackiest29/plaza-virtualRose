@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Plaza Virtual</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .checkout-wrap{max-width:900px;margin:28px auto;padding:20px;background:white;border-radius:12px;box-shadow:var(--shadow)}
+    .order-items{margin-top:12px}
+    .order-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eef3f8}
+    .back-btn{margin-top:18px;padding:10px 12px;border-radius:10px;border:1px solid #e5e9f8;background:transparent;cursor:pointer}
+    .pay-btn{background:var(--accent);color:white;border:0;padding:12px 14px;border-radius:10px;cursor:pointer;margin-left:8px}
+    .checkout-hero{display:flex;gap:20px;align-items:center;justify-content:space-between}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="checkout-wrap">
+      <div class="checkout-hero">
+        <div>
+          <h2>Confirmar pedido</h2>
+          <p class="muted">Revisa tu pedido y simula el pago (demo).</p>
+        </div>
+        <div>
+          <button onclick="window.location.href='index.html'" class="back-btn">Volver a la Plaza</button>
+        </div>
+      </div>
+
+      <div id="orderSummary" class="order-items">
+        <!-- Items generados por JS -->
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:12px">
+        <button id="simulatePay" class="pay-btn">Pagar ahora (simulado)</button>
+      </div>
+
+    </div>
+  </main>
+
+<script>
+  // Leer snapshot guardado en localStorage
+  const snapshot = JSON.parse(localStorage.getItem('plaza_checkout_snapshot') || 'null');
+
+  const orderSummary = document.getElementById('orderSummary');
+
+  if(!snapshot || !snapshot.cart || snapshot.cart.length === 0){
+    orderSummary.innerHTML = '<div class="muted">No hay items en el carrito. Regresa a la plaza para agregar productos.</div>';
+  } else {
+    let html = '';
+    snapshot.cart.forEach(item => {
+      html += `<div class="order-row">
+        <div>
+          <div style="font-weight:600">${item.name}</div>
+          <div class="muted" style="font-size:13px">${item.shopName} • ${item.sku}</div>
+        </div>
+        <div style="text-align:right">
+          <div>RD$ ${(item.price * item.qty).toFixed(2)}</div>
+          <div class="muted" style="font-size:13px">x${item.qty}</div>
+        </div>
+      </div>`;
+    });
+    html += `<div class="order-row" style="font-weight:700">
+      <div>Total</div>
+      <div>RD$ ${snapshot.total.toFixed(2)}</div>
+    </div>`;
+    orderSummary.innerHTML = html;
+  }
+
+  document.getElementById('simulatePay').addEventListener('click', ()=>{
+    alert('Pago simulado — ¡gracias! (Demo)');
+    // limpiar snapshot y carrito principal
+    localStorage.removeItem('plaza_checkout_snapshot');
+    localStorage.removeItem('plaza_cart_v1');
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>

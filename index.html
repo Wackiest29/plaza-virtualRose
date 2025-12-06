@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Plaza Virtual — Rose</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌟</div>
+      <div>
+        <h1>Plaza  <span class="accent">Rose</span></h1>
+        <small class="muted">Plaza virtual — tiendas, servicios y más</small>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Buscar tiendas o productos..." />
+      </div>
+      <nav class="icons">
+        <button id="btnSave" title="Guardar Plaza">💾</button>
+        <button id="openCartBtn" title="Ver carrito">🛒 <span id="cartCount" class="badge">0</span></button>
+        <button id="btnProfile" title="Perfil">👤</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-header">
+      <h2>Explorar tiendas</h2>
+      <div class="filters">
+        <select id="categoryFilter">
+          <option value="Todas">Todas las categorías</option>
+        </select>
+        <button id="toggleView">Vista: Tarjetas</button>
+      </div>
+    </section>
+
+    <section id="shopsGrid" class="shops-grid" aria-live="polite">
+      <!-- Rellenado por JS -->
+    </section>
+  </main>
+
+  <!-- Modal tienda -->
+  <div id="shopModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <header class="modal-head">
+        <div>
+          <h3 id="modalShopName">Tienda</h3>
+          <p id="modalShopCategory" class="muted">Categoría</p>
+        </div>
+        <button id="closeModal" aria-label="Cerrar">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <div id="shopDesc" class="desc muted"></div>
+
+        <div class="products-controls">
+          <input id="productSearch" placeholder="Buscar producto dentro de la tienda..." />
+          <div class="sort">
+            <label for="sortSelect">Ordenar:</label>
+            <select id="sortSelect">
+              <option value="default">Recomendados</option>
+              <option value="price-asc">Precio ↑</option>
+              <option value="price-desc">Precio ↓</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productsList" class="products-grid">
+          <!-- Productos -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR DEL CARRITO -->
+  <aside id="cartSidebar" class="cart-sidebar" aria-hidden="true">
+    <div class="cart-header">
+        <h2>Tu Carrito</h2>
+        <button id="closeCartBtn" class="close-btn" aria-label="Cerrar carrito">✖</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+        <p class="total-text">Total: <span id="cartTotal">RD$ 0.00</span></p>
+        <div class="cart-actions">
+          <button id="clearCartBtn" class="btn-ghost">Vaciar</button>
+          <button id="checkoutBtn" class="checkout-btn">Confirmar Compra</button>
+        </div>
+    </div>
+  </aside>
+
+  <!-- BOTÓN FLOTANTE DEL CARRITO (visible siempre) -->
+  <button id="cartFloatBtn" class="cart-float-btn" title="Abrir carrito">🛒</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
